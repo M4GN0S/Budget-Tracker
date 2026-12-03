@@ -144,29 +144,28 @@ header p{font-size:14px;color:var(--txt2);font-weight:400;max-width:460px;margin
     padding: 10px 12px 85px !important;
   }
   header {
-    padding: 10px 14px !important;
-    margin-bottom: 10px !important;
-    border-radius: 14px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+    border-radius: 16px !important;
     text-align: left !important;
   }
   .header-inner {
     display: flex !important;
     align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
+    gap: 12px !important;
     text-align: left !important;
   }
   header .app-mark {
-    width: 36px !important;
-    height: 36px !important;
+    width: 40px !important;
+    height: 40px !important;
     margin: 0 !important;
     flex-shrink: 0 !important;
-    border-radius: 10px !important;
+    border-radius: 11px !important;
     box-shadow: 0 2px 8px rgba(43,38,31,.06) !important;
   }
   header .app-mark svg {
-    width: 20px !important;
-    height: 20px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
   .header-text-block {
     flex: 1 1 auto !important;
@@ -174,47 +173,47 @@ header p{font-size:14px;color:var(--txt2);font-weight:400;max-width:460px;margin
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
+    text-align: left !important;
   }
   .header-kicker {
-    font-size: 8px !important;
-    letter-spacing: 1.4px !important;
-    margin-bottom: 1px !important;
+    font-size: 8.5px !important;
+    letter-spacing: 1.5px !important;
+    margin-bottom: 2px !important;
     line-height: 1.1 !important;
   }
   header h1 {
-    font-size: 15px !important;
+    font-size: 16px !important;
     font-weight: 800 !important;
-    margin-bottom: 0 !important;
+    margin-bottom: 3px !important;
     letter-spacing: -0.3px !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
   }
   header p {
     display: none !important;
   }
   .badge-row {
-    margin-top: 0 !important;
-    margin-left: auto !important;
-    gap: 4px !important;
+    margin-top: 2px !important;
+    margin-left: 0 !important;
+    gap: 5px !important;
     font-size: 8px !important;
     letter-spacing: 0.6px !important;
-    display: inline-flex !important;
+    display: flex !important;
     align-items: center !important;
-    flex-shrink: 0 !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
   }
   .badge-row .badge {
     background: var(--bg) !important;
     border: 1px solid var(--brd) !important;
     border-radius: 12px !important;
-    padding: 2px 6px !important;
+    padding: 1.5px 6px !important;
     font-size: 8px !important;
-  }
-}
-@media (max-width: 440px) {
-  .badge-row .badge:last-child {
-    display: none !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    line-height: 1.4 !important;
   }
 }
 
@@ -3635,13 +3634,13 @@ footer .footer-links a:hover{color:var(--pri-d)}
       <div class="header-text-block">
         <div class="header-kicker">Daily Money System</div>
         <h1>50/30/20 Budget Tracker</h1>
+        <div class="badge-row">
+          <span class="badge">Private</span>
+          <span class="badge">Offline</span>
+          <span class="badge">Exportable</span>
+        </div>
       </div>
       <p>The simplest way to manage your money using the proven 50/30/20 rule</p>
-      <div class="badge-row">
-        <span class="badge">Private</span>
-        <span class="badge">Offline</span>
-        <span class="badge">Exportable</span>
-      </div>
     </div>
   </header>
 
