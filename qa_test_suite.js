@@ -1355,7 +1355,7 @@ assert(indexHtml.includes('.cl-builder-wrap'), "index.html styles .cl-builder-wr
 assert(indexHtml.includes('.doc-table-block'), "index.html styles .doc-table-block interactive table container");
 assert(indexHtml.includes('.doc-table-foot'), "index.html styles .doc-table-foot with action buttons and grand total");
 assert(indexHtml.includes('.doc-add-row-btn'), "index.html styles .doc-add-row-btn for adding rows inline");
-assert(indexHtml.includes('.doc-remove-table-btn'), "index.html styles .doc-remove-table-btn for table deletion");
+assert(indexHtml.includes('.doc-table-del-btn') || indexHtml.includes('.doc-remove-table-btn'), "index.html styles .doc-table-del-btn for table deletion");
 
 // 2. Test _createTableBlockHtml component generation
 const sampleTableHtml = _createTableBlockHtml("test_tbl_1", [

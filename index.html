@@ -2285,20 +2285,22 @@ tbody tr:hover td{background:var(--pri-l)}
   background: var(--pri-l, var(--bg));
   color: var(--pri-d, var(--txt));
 }
-.doc-remove-todo-btn {
-  background: none;
-  border: none;
-  color: var(--dan);
-  font-size: 11px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  padding: 4px;
-  opacity: .8;
+.doc-todo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 6px 4px;
+  border-bottom: 1px solid var(--brd);
 }
-.doc-remove-todo-btn:hover {
-  opacity: 1;
-  text-decoration: underline;
+.doc-todo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--txt2);
 }
 
 /* Inline Embedded Table (Seamless Document Style with Mobile Optimization) */
@@ -2518,25 +2520,31 @@ tbody tr:hover td{background:var(--pri-l)}
   border-color: var(--pri);
   background: var(--pri-l, var(--bg));
 }
+.doc-table-del-btn,
+.doc-block-del-btn,
 .doc-remove-table-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: var(--dan-l, rgba(239,68,68,.08));
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: var(--dan-l, rgba(239, 68, 68, 0.12));
   color: var(--dan);
-  border: 1px solid var(--dan);
-  border-radius: 8px;
-  padding: 6px 11px;
-  font-size: 11.5px;
-  font-weight: 700;
-  font-family: inherit;
   cursor: pointer;
+  padding: 0;
   transition: all .15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  flex-shrink: 0;
 }
+.doc-table-del-btn:hover,
+.doc-block-del-btn:hover,
 .doc-remove-table-btn:hover {
-  color: #fff;
   background: var(--dan);
+  color: #fff;
   border-color: var(--dan);
+  transform: scale(1.08);
 }
 .doc-table-grand-total {
   font-size: 13.5px;
@@ -14571,13 +14579,21 @@ function _renderClBuilder(taId) {
       });
       html +=
         '<div class="doc-todo-block" data-bidx="' + bIdx + '">' +
+          '<div class="doc-todo-head">' +
+            '<div class="doc-todo-badge">' +
+              '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' +
+              '<span>Checklist</span>' +
+            '</div>' +
+            '<button type="button" class="doc-table-del-btn" onclick="_clbRemoveBlock(\'' + taId + '\', ' + bIdx + ')" title="Delete list" aria-label="Delete list">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+            '</button>' +
+          '</div>' +
           '<div class="doc-todo-list">' + rowsHtml + '</div>' +
           '<div class="doc-todo-foot">' +
             '<button type="button" class="doc-add-todo-btn" onclick="_clbAddTodoItem(\'' + taId + '\', ' + bIdx + ')">' +
               '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
               'Add item' +
             '</button>' +
-            '<button type="button" class="doc-remove-todo-btn" onclick="_clbRemoveBlock(\'' + taId + '\', ' + bIdx + ')" title="Delete list">Delete List</button>' +
           '</div>' +
         '</div>';
     } else if (block.type === "text") {
@@ -14641,7 +14657,11 @@ function _renderClBuilder(taId) {
                   '<th class="clb-th-qty">Qty</th>' +
                   '<th class="clb-th-price">Price (' + sym + ')</th>' +
                   '<th class="clb-th-total">Total</th>' +
-                  '<th class="clb-th-del"></th>' +
+                  '<th class="clb-th-del">' +
+                    '<button type="button" class="doc-table-del-btn" onclick="_clbRemoveTableBlock(\'' + taId + '\', ' + bIdx + ')" title="Delete table" aria-label="Delete table">' +
+                      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+                    '</button>' +
+                  '</th>' +
                 '</tr>' +
               '</thead>' +
               '<tbody>' + rowsHtml + '</tbody>' +
@@ -14653,7 +14673,6 @@ function _renderClBuilder(taId) {
                 '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
                 'Add item' +
               '</button>' +
-              '<button type="button" class="doc-remove-table-btn" onclick="_clbRemoveTableBlock(\'' + taId + '\', ' + bIdx + ')" title="Delete table"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Delete Table</button>' +
             '</div>' +
             '<div class="doc-table-grand-total">Total: <strong>' + sym + ' ' + grandTotal.toFixed(2) + '</strong></div>' +
           '</div>' +
@@ -15055,7 +15074,11 @@ function _createTableBlockHtml(tableId, items = null) {
               '<th class="clb-th-qty">Qty</th>' +
               '<th class="clb-th-price">Price (' + sym + ')</th>' +
               '<th class="clb-th-total">Total</th>' +
-              '<th class="clb-th-del"></th>' +
+              '<th class="clb-th-del">' +
+                '<button type="button" class="doc-table-del-btn" title="Delete table" aria-label="Delete table">' +
+                  '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+                '</button>' +
+              '</th>' +
             '</tr>' +
           '</thead>' +
           '<tbody>' + rowsHtml + '</tbody>' +
@@ -15067,7 +15090,6 @@ function _createTableBlockHtml(tableId, items = null) {
             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
             'Add item' +
           '</button>' +
-          '<button type="button" class="doc-remove-table-btn" title="Delete table"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Delete Table</button>' +
         '</div>' +
         '<div class="doc-table-grand-total">Total: <strong>' + sym + ' ' + grandTotal.toFixed(2) + '</strong></div>' +
       '</div>' +
