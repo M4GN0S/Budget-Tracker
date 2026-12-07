@@ -1441,12 +1441,13 @@ onTextareaKeydown({ target: backspaceTa, key: "Backspace", keyCode: 8, shiftKey:
 assert(backspaceTa.value === "1. Item 1\n", "onTextareaKeydown on Backspace immediately erases empty '2. ' prefix cleanly");
 
 // 6. Multi-table document with middle text block & empty brackets [] support
-const multiDocText = `[ ] Item 1 — $ 1830.00\n[ ] Test — $ 0.00\n\n[] test\n[] Test\n### Test header\n\n[ ] Test item — $ 0.00\n[ ] Test item 2 — $ 0.00`;
+const multiDocText = `[ ] Item 1 — $ 1830.00\n[ ] Test — $ 0.00\n\n[] test\n[] Test\n\n### Test header\n\n[ ] Test item — $ 0.00\n[ ] Test item 2 — $ 0.00`;
 const multiParsed = _parseNoteIntoClb(multiDocText);
-assert(multiParsed.blocks.length === 3, "Multi-table note parses exactly into 3 blocks (Table, Text, Table)");
+assert(multiParsed.blocks.length === 4, "Multi-table note parses into 4 distinct structured blocks (Table, Todo, Heading, Table)");
 assert(multiParsed.blocks[0].type === "table" && multiParsed.blocks[0].items.length === 2, "Block 0 is Table 1 with 2 items");
-assert(multiParsed.blocks[1].type === "text" && multiParsed.blocks[1].text.includes("[] test"), "Block 1 is Text containing checklist & header");
-assert(multiParsed.blocks[2].type === "table" && multiParsed.blocks[2].items.length === 2, "Block 2 is Table 2 with 2 items");
+assert(multiParsed.blocks[1].type === "todo" && multiParsed.blocks[1].items.length === 2, "Block 1 is Todo with 2 checklist items");
+assert(multiParsed.blocks[2].type === "heading" && multiParsed.blocks[2].text === "Test header", "Block 2 is Heading 'Test header'");
+assert(multiParsed.blocks[3].type === "table" && multiParsed.blocks[3].items.length === 2, "Block 3 is Table 2 with 2 items");
 
 // View mode formatNoteBody handles [] without spaces
 const bodyWithNoSpaceBrackets = formatNoteBody("[] test\n[] Test\n### Test header", 999);

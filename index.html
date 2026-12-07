@@ -2134,6 +2134,173 @@ tbody tr:hover td{background:var(--pri-l)}
   opacity: .65;
 }
 
+/* Section Heading Block (Structured Document Sub-headers) */
+.doc-heading-block {
+  margin: 6px 0 2px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+.doc-heading-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 2px;
+  border-bottom: 2px solid var(--brd);
+  transition: border-color .15s ease;
+}
+.doc-heading-inner:focus-within {
+  border-bottom-color: var(--pri);
+}
+.doc-heading-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pri);
+  background: var(--pri-l);
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: .5px;
+  flex-shrink: 0;
+}
+.doc-heading-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--txt);
+  outline: none;
+  font-family: inherit;
+  padding: 2px 0;
+}
+.doc-heading-input::placeholder {
+  color: var(--txt2);
+  opacity: .5;
+  font-weight: 600;
+}
+.doc-block-del-btn {
+  background: transparent;
+  border: none;
+  color: var(--txt2);
+  opacity: .4;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+}
+.doc-block-del-btn:hover {
+  opacity: 1;
+  color: var(--dan);
+  background: var(--dan-l, rgba(239,68,68,.1));
+}
+
+/* Interactive Tick List (Ordinary Checklists) */
+.doc-todo-block {
+  border: 1.5px solid var(--brd);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.doc-todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.doc-todo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: background .12s ease;
+}
+.doc-todo-row:hover {
+  background: var(--bg);
+}
+.doc-todo-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--suc);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.doc-todo-input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--txt);
+  font-family: inherit;
+  outline: none;
+  padding: 5px 8px;
+  transition: all .15s ease;
+}
+.doc-todo-input:focus {
+  border-color: var(--pri);
+  background: var(--input-bg, var(--bg));
+}
+.doc-todo-row.is-checked .doc-todo-input {
+  text-decoration: line-through;
+  opacity: .6;
+}
+.doc-todo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--brd);
+  margin-top: 2px;
+}
+.doc-add-todo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg);
+  color: var(--txt);
+  border: 1.5px solid var(--brd);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.doc-add-todo-btn:hover {
+  border-color: var(--pri);
+  background: var(--pri-l, var(--bg));
+  color: var(--pri-d, var(--txt));
+}
+.doc-remove-todo-btn {
+  background: none;
+  border: none;
+  color: var(--dan);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px;
+  opacity: .8;
+}
+.doc-remove-todo-btn:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 /* Inline Embedded Table (Seamless Document Style with Mobile Optimization) */
 .doc-table-block {
   border: 1.5px solid var(--brd);
@@ -2147,6 +2314,8 @@ tbody tr:hover td{background:var(--pri-l)}
   width: 100%;
   box-sizing: border-box;
 }
+.clb-th-desc-short { display: none; }
+.clb-th-desc-full { display: inline; }
 .doc-table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -2383,6 +2552,8 @@ tbody tr:hover td{background:var(--pri-l)}
 
 /* Mobile responsive column adjustments */
 @media(max-width:640px) {
+  .clb-th-desc-full { display: none !important; }
+  .clb-th-desc-short { display: inline !important; }
   .clb-th-num, .clb-td-num {
     display: none !important;
   }
@@ -2390,24 +2561,28 @@ tbody tr:hover td{background:var(--pri-l)}
     display: none !important;
   }
   .clb-th-check, .clb-td-check {
-    width: 42px !important;
-    padding: 6px 2px 6px 14px !important;
+    width: 36px !important;
+    padding: 6px 2px 6px 12px !important;
+  }
+  .clb-th-desc, .clb-td-desc {
+    width: auto !important;
+    padding: 6px 4px !important;
   }
   .clb-th-qty, .clb-td-qty {
-    width: 44px !important;
+    width: 42px !important;
     padding: 6px 2px !important;
   }
   .clb-th-price, .clb-td-price {
-    width: 80px !important;
+    width: 78px !important;
     padding: 6px 2px !important;
   }
   .clb-th-del, .clb-td-del {
-    width: 38px !important;
-    padding: 6px 14px 6px 2px !important;
+    width: 32px !important;
+    padding: 6px 12px 6px 2px !important;
   }
   .clb-input-desc {
-    font-size: 15px !important;
-    padding: 8px 8px !important;
+    font-size: 14.5px !important;
+    padding: 7px 6px !important;
   }
   .clb-input-qty {
     font-size: 13px !important;
@@ -14131,6 +14306,7 @@ function _parseNoteIntoClb(text) {
   const blocks = [];
   let curTextLines = [];
   let curTableItems = [];
+  let curTodoItems = [];
 
   function flushText() {
     const joined = curTextLines.join("\n").trim();
@@ -14145,9 +14321,27 @@ function _parseNoteIntoClb(text) {
       curTableItems = [];
     }
   }
+  function flushTodo() {
+    if (curTodoItems.length > 0) {
+      blocks.push({ type: "todo", items: curTodoItems });
+      curTodoItems = [];
+    }
+  }
 
   for (let i = 0; i < rawLines.length; i++) {
     const line = rawLines[i];
+
+    // 1. Heading (#, ##, ###)
+    const hM = line.match(/^\s*(#{1,3})\s+(.*)$/);
+    if (hM) {
+      flushText();
+      flushTable();
+      flushTodo();
+      blocks.push({ type: "heading", level: hM[1].length, text: hM[2].trim() });
+      continue;
+    }
+
+    // 2. Checklist / Price Table line
     const checkM = line.match(/^\s*\[([ xX]|\s*)\]\s*(.*)$/);
     if (checkM) {
       const priceM = (checkM[2] || "").match(/^(.*?)\s*[-–—:]+\s*(?:[^\d\s]+\s*)?(\d[\d,]*(?:\.\d{1,2})?)\s*$/);
@@ -14156,6 +14350,7 @@ function _parseNoteIntoClb(text) {
       // If this is an explicit price list item OR we are already collecting table items
       if (isPriced || curTableItems.length > 0) {
         flushText();
+        flushTodo();
         const checked = /x/i.test(checkM[1]);
         let desc = (checkM[2] || "").trim();
         let price = "";
@@ -14173,13 +14368,31 @@ function _parseNoteIntoClb(text) {
         curTableItems.push({ desc, qty, price, checked });
         continue;
       }
+
+      // Otherwise it is an ordinary checklist (todo) item
+      flushText();
+      flushTable();
+      const checked = /x/i.test(checkM[1]);
+      curTodoItems.push({ desc: (checkM[2] || "").trim(), checked });
+      continue;
     }
-    // Otherwise it's normal text or an ordinary checklist line in text
+
+    // 3. Empty line -> flush all open block groups
+    if (line.trim() === "") {
+      flushTable();
+      flushTodo();
+      flushText();
+      continue;
+    }
+
+    // 4. Regular text line
     flushTable();
+    flushTodo();
     curTextLines.push(line);
   }
   flushText();
   flushTable();
+  flushTodo();
 
   if (blocks.length === 0) {
     blocks.push({ type: "table", items: [
@@ -14213,7 +14426,22 @@ function _serializeClbToNote(taId) {
 
   if (state.blocks && state.blocks.length > 0) {
     state.blocks.forEach(block => {
-      if (block.type === "text") {
+      if (block.type === "heading") {
+        const hashes = "#".repeat(block.level || 3);
+        if (block.text && block.text.trim()) {
+          blockStrings.push(hashes + " " + block.text.trim());
+        }
+      } else if (block.type === "todo" && block.items) {
+        const lines = [];
+        block.items.forEach(it => {
+          const chk = it.checked ? "[x] " : "[ ] ";
+          const d = (it.desc || "").trim();
+          if (d) lines.push(chk + d);
+        });
+        if (lines.length > 0) {
+          blockStrings.push(lines.join("\n"));
+        }
+      } else if (block.type === "text") {
         if (block.text && block.text.trim()) {
           blockStrings.push(block.text.trim());
         }
@@ -14307,7 +14535,52 @@ function _renderClBuilder(taId) {
   }
 
   state.blocks.forEach((block, bIdx) => {
-    if (block.type === "text") {
+    if (block.type === "heading") {
+      const lvl = block.level || 3;
+      html +=
+        '<div class="doc-heading-block" data-bidx="' + bIdx + '">' +
+          '<div class="doc-heading-inner">' +
+            '<span class="doc-heading-tag">H' + lvl + '</span>' +
+            '<input type="text" class="doc-heading-input" value="' + escHtml(block.text || '') + '" ' +
+              'placeholder="Section header..." ' +
+              'onfocus="_setLastDocFocus(\'' + taId + '\', this)" ' +
+              'onclick="_setLastDocFocus(\'' + taId + '\', this)" ' +
+              'oninput="_clbUpdateHeadingField(\'' + taId + '\', ' + bIdx + ', this.value)" ' +
+              'onkeydown="_clbOnHeadingKeydown(event, \'' + taId + '\', ' + bIdx + ')">' +
+            '<button type="button" class="doc-block-del-btn" onclick="_clbRemoveBlock(\'' + taId + '\', ' + bIdx + ')" title="Delete heading">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>';
+    } else if (block.type === "todo") {
+      let rowsHtml = "";
+      (block.items || []).forEach((it, tIdx) => {
+        rowsHtml +=
+          '<div class="doc-todo-row ' + (it.checked ? 'is-checked' : '') + '" data-bidx="' + bIdx + '" data-tidx="' + tIdx + '">' +
+            '<input type="checkbox" ' + (it.checked ? 'checked' : '') + ' onchange="_clbToggleTodoCheck(\'' + taId + '\', ' + bIdx + ', ' + tIdx + ', this.checked)" title="Check item">' +
+            '<input type="text" class="doc-todo-input ' + (it.checked ? 'is-checked' : '') + '" value="' + escHtml(it.desc || '') + '" ' +
+              'placeholder="Checklist item..." ' +
+              'onfocus="_setLastDocFocus(\'' + taId + '\', this)" ' +
+              'onclick="_setLastDocFocus(\'' + taId + '\', this)" ' +
+              'oninput="_clbUpdateTodoDesc(\'' + taId + '\', ' + bIdx + ', ' + tIdx + ', this.value)" ' +
+              'onkeydown="_clbOnTodoKeydown(event, \'' + taId + '\', ' + bIdx + ', ' + tIdx + ')">' +
+            '<button type="button" class="clb-del-btn" onclick="_clbRemoveTodoItem(\'' + taId + '\', ' + bIdx + ', ' + tIdx + ')" title="Remove item">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+            '</button>' +
+          '</div>';
+      });
+      html +=
+        '<div class="doc-todo-block" data-bidx="' + bIdx + '">' +
+          '<div class="doc-todo-list">' + rowsHtml + '</div>' +
+          '<div class="doc-todo-foot">' +
+            '<button type="button" class="doc-add-todo-btn" onclick="_clbAddTodoItem(\'' + taId + '\', ' + bIdx + ')">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+              'Add item' +
+            '</button>' +
+            '<button type="button" class="doc-remove-todo-btn" onclick="_clbRemoveBlock(\'' + taId + '\', ' + bIdx + ')" title="Delete list">Delete List</button>' +
+          '</div>' +
+        '</div>';
+    } else if (block.type === "text") {
       const ph = bIdx === 0 ? "Write notes or context before the table..." : "Write additional notes or next steps...";
       const blockTaId = "clbBlock_" + taId + "_" + bIdx;
       html +=
@@ -14364,7 +14637,7 @@ function _renderClBuilder(taId) {
                 '<tr>' +
                   '<th class="clb-th-num">#</th>' +
                   '<th class="clb-th-check">✓</th>' +
-                  '<th class="clb-th-desc">Item Description</th>' +
+                  '<th class="clb-th-desc"><span class="clb-th-desc-full">Item Description</span><span class="clb-th-desc-short">Item</span></th>' +
                   '<th class="clb-th-qty">Qty</th>' +
                   '<th class="clb-th-price">Price (' + sym + ')</th>' +
                   '<th class="clb-th-total">Total</th>' +
@@ -14394,6 +14667,118 @@ function _renderClBuilder(taId) {
     const textareas = wrap.querySelectorAll("textarea.doc-canvas-lead");
     textareas.forEach(t => autoGrowTextarea(t));
   }, 20);
+}
+
+function _clbUpdateHeadingField(taId, bIdx, val) {
+  const state = _getClb(taId);
+  if (state.blocks && state.blocks[bIdx]) {
+    state.blocks[bIdx].text = val;
+  }
+  _syncClBuilderToTextarea(taId);
+}
+
+function _clbOnHeadingKeydown(e, taId, bIdx) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const state = _getClb(taId);
+    if (!state.blocks) return;
+    state.blocks.splice(bIdx + 1, 0, {
+      type: "table",
+      items: [
+        { desc: "", qty: 1, price: "", checked: false },
+        { desc: "", qty: 1, price: "", checked: false },
+        { desc: "", qty: 1, price: "", checked: false }
+      ]
+    });
+    _renderClBuilder(taId);
+    _syncClBuilderToTextarea(taId);
+    setTimeout(() => {
+      const firstInp = document.querySelector("#clBuilder_" + taId + " .doc-table-block[data-bidx='" + (bIdx + 1) + "'] .clb-input-desc");
+      if (firstInp) firstInp.focus();
+    }, 40);
+  }
+}
+
+function _clbToggleTodoCheck(taId, bIdx, tIdx, checked) {
+  const state = _getClb(taId);
+  if (state.blocks && state.blocks[bIdx] && state.blocks[bIdx].items && state.blocks[bIdx].items[tIdx]) {
+    state.blocks[bIdx].items[tIdx].checked = !!checked;
+  }
+  const wrap = document.getElementById("clBuilder_" + taId);
+  if (wrap) {
+    const rowEl = wrap.querySelector(`.doc-todo-row[data-bidx="${bIdx}"][data-tidx="${tIdx}"]`);
+    if (rowEl) {
+      rowEl.classList.toggle("is-checked", !!checked);
+      const inp = rowEl.querySelector(".doc-todo-input");
+      if (inp) inp.classList.toggle("is-checked", !!checked);
+    }
+  }
+  _syncClBuilderToTextarea(taId);
+}
+
+function _clbUpdateTodoDesc(taId, bIdx, tIdx, val) {
+  const state = _getClb(taId);
+  if (state.blocks && state.blocks[bIdx] && state.blocks[bIdx].items && state.blocks[bIdx].items[tIdx]) {
+    state.blocks[bIdx].items[tIdx].desc = val;
+  }
+  _syncClBuilderToTextarea(taId);
+}
+
+function _clbAddTodoItem(taId, bIdx, desc = "", checked = false) {
+  const state = _getClb(taId);
+  if (!state.blocks || !state.blocks[bIdx] || state.blocks[bIdx].type !== "todo") {
+    const insIdx = bIdx !== undefined && bIdx >= 0 ? bIdx + 1 : (state.blocks ? state.blocks.length : 0);
+    if (!state.blocks) state.blocks = [];
+    state.blocks.splice(insIdx, 0, { type: "todo", items: [{ desc, checked }] });
+    _renderClBuilder(taId);
+    _syncClBuilderToTextarea(taId);
+    setTimeout(() => {
+      const inps = document.querySelectorAll("#clBuilder_" + taId + " .doc-todo-input");
+      if (inps.length > 0) inps[inps.length - 1].focus();
+    }, 40);
+    return;
+  }
+  state.blocks[bIdx].items.push({ desc, checked });
+  _renderClBuilder(taId);
+  _syncClBuilderToTextarea(taId);
+  setTimeout(() => {
+    const blockEl = document.querySelector("#clBuilder_" + taId + " .doc-todo-block[data-bidx='" + bIdx + "']");
+    if (blockEl) {
+      const inps = blockEl.querySelectorAll(".doc-todo-input");
+      if (inps.length > 0) inps[inps.length - 1].focus();
+    }
+  }, 40);
+}
+
+function _clbRemoveTodoItem(taId, bIdx, tIdx) {
+  const state = _getClb(taId);
+  if (!state.blocks || !state.blocks[bIdx] || state.blocks[bIdx].type !== "todo") return;
+  state.blocks[bIdx].items.splice(tIdx, 1);
+  if (state.blocks[bIdx].items.length === 0) {
+    state.blocks.splice(bIdx, 1);
+  }
+  _renderClBuilder(taId);
+  _syncClBuilderToTextarea(taId);
+}
+
+function _clbOnTodoKeydown(e, taId, bIdx, tIdx) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    _clbAddTodoItem(taId, bIdx);
+  }
+}
+
+function _clbRemoveBlock(taId, bIdx) {
+  const state = _getClb(taId);
+  if (!state.blocks || !state.blocks[bIdx]) return;
+  state.blocks.splice(bIdx, 1);
+  const hasRemainingTable = state.blocks.some(b => b.type === "table");
+  if (!hasRemainingTable && !state.blocks.some(b => b.type === "todo" || b.type === "heading")) {
+    _removeClBuilder(taId);
+    return;
+  }
+  _renderClBuilder(taId);
+  _syncClBuilderToTextarea(taId);
 }
 
 function _onClbBlockTextInput(taId, bIdx, el) {
@@ -14695,7 +15080,18 @@ function _loadTextToDoc(docEl, text) {
   const parsed = _parseNoteIntoClb(text);
   let html = "";
   parsed.blocks.forEach(block => {
-    if (block.type === "text") {
+    if (block.type === "heading") {
+      html += '<h3 class="doc-h3">' + escHtml(block.text) + '</h3>';
+    } else if (block.type === "todo") {
+      let todoHtml = "";
+      (block.items || []).forEach(it => {
+        todoHtml += '<div class="doc-todo-item' + (it.checked ? ' is-checked' : '') + '">' +
+          '<input type="checkbox"' + (it.checked ? ' checked' : '') + ' disabled>' +
+          '<span>' + escHtml(it.desc) + '</span>' +
+          '</div>';
+      });
+      html += '<div class="doc-todo-list">' + todoHtml + '</div>';
+    } else if (block.type === "text") {
       const lines = (block.text || "").split("\n");
       lines.forEach(l => {
         const hm = l.match(/^(#{1,3})\s+(.+)$/);
