@@ -2348,21 +2348,24 @@ tbody tr:hover td{background:var(--pri-l)}
   background: var(--pri-l, var(--bg));
 }
 .doc-remove-table-btn {
-  background: transparent;
-  color: var(--txt2);
-  border: 1px solid transparent;
-  border-radius: 6px;
-  padding: 5px 8px;
-  font-size: 11px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--dan-l, rgba(239,68,68,.08));
+  color: var(--dan);
+  border: 1px solid var(--dan);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  transition: all .15s;
+  transition: all .15s ease;
 }
 .doc-remove-table-btn:hover {
-  color: var(--dan);
-  border-color: var(--brd);
-  background: var(--card);
+  color: #fff;
+  background: var(--dan);
+  border-color: var(--dan);
 }
 .doc-table-grand-total {
   font-size: 13.5px;
@@ -3352,6 +3355,70 @@ footer .footer-links a:hover{color:var(--pri-d)}
 .nb-checklist li { display: flex; align-items: center; }
 .nb-checklist .note-check { flex: 1; min-width: 0; }
 
+
+/* ─── UI Checklist / Ordinary Tick List (Clean interactive to-do) ─── */
+.nb-todo-wrap {
+  margin: 12px 0 16px;
+  background: var(--card);
+  border: 1.5px solid var(--brd);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(43,38,31,.03);
+  padding: 2px 0;
+  box-sizing: border-box;
+}
+.nb-todo-list {
+  display: flex;
+  flex-direction: column;
+}
+.nb-todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--brd);
+  cursor: pointer;
+  transition: background .12s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+.nb-todo-item:last-child {
+  border-bottom: none;
+}
+.nb-todo-item:hover {
+  background: var(--bg);
+}
+.nb-todo-item.is-checked {
+  background: rgba(140, 160, 150, 0.035);
+}
+.nb-todo-check {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--suc);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+.nb-todo-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--txt);
+  line-height: 1.45;
+  flex: 1;
+  word-break: break-word;
+  transition: color .12s, text-decoration .12s, opacity .12s;
+}
+.nb-todo-item.is-checked .nb-todo-label {
+  color: var(--txt2);
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+@media (max-width: 640px) {
+  .nb-todo-item {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+}
 
 /* ─── Note body heading styles ──────────────────────────── */
 .nb-h1 { font-size: 20px; font-weight: 900; color: var(--txt); margin: 12px 0 8px; letter-spacing: -.3px; line-height: 1.3; border-bottom: 2px solid var(--brd); padding-bottom: 4px; }
@@ -14305,7 +14372,7 @@ function _renderClBuilder(taId) {
                 '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
                 'Add item' +
               '</button>' +
-              '<button type="button" class="doc-remove-table-btn" onclick="_clbRemoveTableBlock(\'' + taId + '\', ' + bIdx + ')" title="Remove table">Remove Table</button>' +
+              '<button type="button" class="doc-remove-table-btn" onclick="_clbRemoveTableBlock(\'' + taId + '\', ' + bIdx + ')" title="Delete table"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Delete Table</button>' +
             '</div>' +
             '<div class="doc-table-grand-total">Total: <strong>' + sym + ' ' + grandTotal.toFixed(2) + '</strong></div>' +
           '</div>' +
@@ -14607,7 +14674,7 @@ function _createTableBlockHtml(tableId, items = null) {
             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
             'Add item' +
           '</button>' +
-          '<button type="button" class="doc-remove-table-btn" title="Remove table">Remove Table</button>' +
+          '<button type="button" class="doc-remove-table-btn" title="Delete table"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Delete Table</button>' +
         '</div>' +
         '<div class="doc-table-grand-total">Total: <strong>' + sym + ' ' + grandTotal.toFixed(2) + '</strong></div>' +
       '</div>' +
@@ -15683,7 +15750,8 @@ function renderNoteModal() {
     const ta = document.getElementById("noteEditText");
     if (ta) {
       autoGrowTextarea(ta);
-      if (/^\s*\[[ xX]\]\s+/m.test(note.text || "")) {
+      const hasPricedCl = /^\s*\[[ xX]\]\s+.*?(?:[-–—:]+\s*(?:[^\d\s]+\s*)?\d+|[x×]\d+)/im.test(note.text || "");
+      if (hasPricedCl) {
         _activateClBuilder("noteEditText");
       } else {
         ta.focus();
@@ -16324,6 +16392,25 @@ function formatNoteBody(text, noteId) {
         i++;
       }
 
+      // Check if this group has any prices or explicit multi-quantities
+      const hasAnyAmt = clItems.some(it => it.amt !== null && it.amt !== "" && it.amt !== "0" && it.amt !== "0.00");
+      const hasAnyExplicitQty = clItems.some(it => it.qty !== null && it.qty > 1);
+
+      if (!hasAnyAmt && !hasAnyExplicitQty) {
+        // Render as clean interactive UI Tick List (ordinary checklist with rich UI)
+        const listId = "_todo_" + noteId + "_" + checkItemIndex;
+        let itemsHtml = "";
+        for (const it of clItems) {
+          itemsHtml += '<label class="nb-todo-item' + (it.checked ? ' is-checked' : '') + '">' +
+            '<input type="checkbox"' + (it.checked ? ' checked' : '') +
+            ' onchange="toggleNoteCheck(' + noteId + ',this,' + it.itemIdx + ')" class="nb-todo-check">' +
+            '<span class="nb-todo-label">' + formatInline(it.desc) + '</span>' +
+            '</label>';
+        }
+        html += '<div class="nb-todo-wrap"><div class="nb-todo-list" id="' + listId + '">' + itemsHtml + '</div></div>';
+        continue;
+      }
+
       // Build table-style checklist
       const listId = "_cl_" + noteId + "_" + checkItemIndex;
       let rows = "";
@@ -16448,9 +16535,14 @@ function toggleNoteCheck(noteId, checkbox, directIdx) {
   if (targetIdx == null || isNaN(targetIdx)) {
     const row = checkbox.closest('.nb-cl-row');
     const table = checkbox.closest('.nb-cl-table');
+    const todoItem = checkbox.closest('.nb-todo-item');
+    const todoList = checkbox.closest('.nb-todo-list');
     if (table && row) {
       const allRows = Array.from(table.querySelectorAll('.nb-cl-row'));
       targetIdx = allRows.indexOf(row);
+    } else if (todoList && todoItem) {
+      const allItems = Array.from(todoList.querySelectorAll('.nb-todo-item'));
+      targetIdx = allItems.indexOf(todoItem);
     } else {
       const noteEl = checkbox.closest('[data-note-id]');
       const allChecks = noteEl ? Array.from(noteEl.querySelectorAll('input[type="checkbox"]')) : [];
@@ -16478,6 +16570,8 @@ function toggleNoteCheck(noteId, checkbox, directIdx) {
   // Update row and label styles without full re-render
   const row = checkbox.closest('.nb-cl-row') || checkbox.closest('.note-check');
   if (row) row.classList.toggle('checked', checkbox.checked);
+  const todoItem = checkbox.closest('.nb-todo-item');
+  if (todoItem) todoItem.classList.toggle('is-checked', checkbox.checked);
 
   renderNotes();
   if (checkbox.checked) {
