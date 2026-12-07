@@ -2078,7 +2078,7 @@ tbody tr:hover td{background:var(--pri-l)}
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
   width: 100%;
 }
 .compose-editor-scroll {
@@ -2089,8 +2089,8 @@ tbody tr:hover td{background:var(--pri-l)}
   min-height: 180px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px 40px;
+  gap: 10px;
+  padding: 12px 14px 24px;
   border: 1.5px solid var(--brd);
   border-radius: 12px;
   background: var(--bg);
@@ -2104,10 +2104,11 @@ tbody tr:hover td{background:var(--pri-l)}
 .doc-canvas-lead,
 .doc-canvas-trail {
   width: 100%;
-  border: none !important;
+  border: 1.5px solid var(--brd) !important;
+  border-radius: 10px;
   outline: none !important;
   box-shadow: none !important;
-  background: transparent !important;
+  background: var(--input-bg, var(--bg)) !important;
   color: var(--txt);
   font-size: 13.5px;
   line-height: 1.6;
@@ -2117,14 +2118,15 @@ tbody tr:hover td{background:var(--pri-l)}
   box-sizing: border-box;
   display: block;
   margin: 0;
-  padding: 2px 0;
+  padding: 10px 14px;
+  min-height: 42px;
+  transition: border-color .15s ease, box-shadow .15s ease;
   field-sizing: content;
 }
-.doc-canvas-lead {
-  min-height: 28px;
-}
-.doc-canvas-trail {
-  min-height: 48px;
+.doc-canvas-lead:focus,
+.doc-canvas-trail:focus {
+  border-color: var(--pri) !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12) !important;
 }
 .doc-canvas-lead::placeholder,
 .doc-canvas-trail::placeholder {
@@ -2138,7 +2140,7 @@ tbody tr:hover td{background:var(--pri-l)}
   border-radius: 12px;
   background: var(--card);
   overflow: hidden;
-  margin: 6px 0;
+  margin: 0;
   box-shadow: 0 2px 8px rgba(0,0,0,.04);
   display: flex;
   flex-direction: column;
@@ -2170,13 +2172,13 @@ tbody tr:hover td{background:var(--pri-l)}
   color: var(--txt2);
   white-space: nowrap;
 }
-.clb-th-num, .clb-td-num { width: 28px; text-align: center; }
+.clb-th-num, .clb-td-num { width: 36px; text-align: center; padding-left: 14px; }
 .clb-th-check, .clb-td-check { width: 34px; text-align: center; }
 .clb-th-desc, .clb-td-desc { width: auto; text-align: left; }
 .clb-th-qty, .clb-td-qty { width: 54px; text-align: center; }
 .clb-th-price, .clb-td-price { width: 92px; text-align: right; }
 .clb-th-total, .clb-td-total { width: 76px; text-align: right; }
-.clb-th-del, .clb-td-del { width: 32px; text-align: center; }
+.clb-th-del, .clb-td-del { width: 38px; text-align: center; padding-right: 14px; }
 
 .clb-row {
   border-bottom: 1px solid var(--brd);
@@ -2317,7 +2319,7 @@ tbody tr:hover td{background:var(--pri-l)}
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  padding: 8px 14px;
   background: var(--bg);
   border-top: 1.5px solid var(--brd);
   flex-wrap: wrap;
@@ -2388,8 +2390,8 @@ tbody tr:hover td{background:var(--pri-l)}
     display: none !important;
   }
   .clb-th-check, .clb-td-check {
-    width: 30px !important;
-    padding: 6px 2px !important;
+    width: 42px !important;
+    padding: 6px 2px 6px 14px !important;
   }
   .clb-th-qty, .clb-td-qty {
     width: 44px !important;
@@ -2400,8 +2402,8 @@ tbody tr:hover td{background:var(--pri-l)}
     padding: 6px 2px !important;
   }
   .clb-th-del, .clb-td-del {
-    width: 28px !important;
-    padding: 6px 2px !important;
+    width: 38px !important;
+    padding: 6px 14px 6px 2px !important;
   }
   .clb-input-desc {
     font-size: 15px !important;
@@ -14131,10 +14133,11 @@ function _parseNoteIntoClb(text) {
   let curTableItems = [];
 
   function flushText() {
-    if (curTextLines.length > 0) {
-      blocks.push({ type: "text", text: curTextLines.join("\n").trim() });
-      curTextLines = [];
+    const joined = curTextLines.join("\n").trim();
+    if (joined.length > 0) {
+      blocks.push({ type: "text", text: joined });
     }
+    curTextLines = [];
   }
   function flushTable() {
     if (curTableItems.length > 0) {
@@ -14145,7 +14148,7 @@ function _parseNoteIntoClb(text) {
 
   for (let i = 0; i < rawLines.length; i++) {
     const line = rawLines[i];
-    const checkM = line.match(/^\s*\[([ xX])\]\s*(.*)$/);
+    const checkM = line.match(/^\s*\[([ xX]|\s*)\]\s*(.*)$/);
     if (checkM) {
       const priceM = (checkM[2] || "").match(/^(.*?)\s*[-–—:]+\s*(?:[^\d\s]+\s*)?(\d[\d,]*(?:\.\d{1,2})?)\s*$/);
       const isPriced = !!priceM || /[x×*]\d+/i.test(checkM[2] || "");
@@ -14153,7 +14156,7 @@ function _parseNoteIntoClb(text) {
       // If this is an explicit price list item OR we are already collecting table items
       if (isPriced || curTableItems.length > 0) {
         flushText();
-        const checked = checkM[1].toLowerCase() === 'x';
+        const checked = /x/i.test(checkM[1]);
         let desc = (checkM[2] || "").trim();
         let price = "";
         if (priceM) {
@@ -14179,17 +14182,11 @@ function _parseNoteIntoClb(text) {
   flushTable();
 
   if (blocks.length === 0) {
-    blocks.push({ type: "text", text: "" });
-  }
-
-  const hasTable = blocks.some(b => b.type === "table");
-  if (!hasTable) {
     blocks.push({ type: "table", items: [
       { desc: "", qty: 1, price: "", checked: false },
       { desc: "", qty: 1, price: "", checked: false },
       { desc: "", qty: 1, price: "", checked: false }
     ]});
-    blocks.push({ type: "text", text: "" });
   }
 
   let firstTable = blocks.find(b => b.type === "table");
@@ -14293,7 +14290,7 @@ function _renderClBuilder(taId) {
 
   wrap.style.display = "flex";
   wrap.style.flexDirection = "column";
-  wrap.style.gap = "8px";
+  wrap.style.gap = "10px";
   if (edWrap) edWrap.style.display = "none";
 
   const sym = getCurrency();
@@ -14301,22 +14298,20 @@ function _renderClBuilder(taId) {
 
   if (!state.blocks || state.blocks.length === 0) {
     state.blocks = [
-      { type: "text", text: state.prefix || "" },
       { type: "table", items: state.items && state.items.length > 0 ? state.items : [
         { desc: "", qty: 1, price: "", checked: false },
         { desc: "", qty: 1, price: "", checked: false },
         { desc: "", qty: 1, price: "", checked: false }
-      ]},
-      { type: "text", text: state.suffix || "" }
+      ]}
     ];
   }
 
   state.blocks.forEach((block, bIdx) => {
     if (block.type === "text") {
-      const ph = bIdx === 0 ? "Write anything before the table (intro, context, notes)..." : "Write additional notes or next steps...";
-      const leadId = bIdx === 0 ? ("clbLead_" + taId) : ("clbTrail_" + taId);
+      const ph = bIdx === 0 ? "Write notes or context before the table..." : "Write additional notes or next steps...";
+      const blockTaId = "clbBlock_" + taId + "_" + bIdx;
       html +=
-        '<textarea id="' + leadId + '" class="doc-canvas-lead" data-bidx="' + bIdx + '" ' +
+        '<textarea id="' + blockTaId + '" class="doc-canvas-lead" data-bidx="' + bIdx + '" ' +
         'placeholder="' + ph + '" ' +
         'onfocus="_setLastDocFocus(\'' + taId + '\', this)" ' +
         'onclick="_setLastDocFocus(\'' + taId + '\', this)" ' +
@@ -16383,14 +16378,14 @@ function formatNoteBody(text, noteId) {
     }
 
     // ── Checklist items ─────────────────────────────────────────
-    const checkM = line.match(/^\s*\[(x| )\]\s+(.*)$/i);
+    const checkM = line.match(/^\s*\[([ xX]|\s*)\]\s*(.*)$/i);
     if (checkM) {
       // Collect all consecutive checklist lines first
       const clItems = [];
       while (i < lines.length) {
-        const m = lines[i].replace(/\s+$/, "").match(/^\s*\[(x| )\]\s+(.*)$/i);
+        const m = lines[i].replace(/\s+$/, "").match(/^\s*\[([ xX]|\s*)\]\s*(.*)$/i);
         if (!m) break;
-        const checked  = m[1].toLowerCase() === "x";
+        const checked  = /x/i.test(m[1]);
         const itemIdx  = checkItemIndex++;
         const { desc: rawDesc, amt, isPriced } = splitCheckItem(m[2]);
         // Extract qty from desc: "Item 1 x2" → desc="Item 1", qty=2
@@ -16560,11 +16555,11 @@ function toggleNoteCheck(noteId, checkbox, directIdx) {
 
   let found = 0;
   for (let i = 0; i < lines.length; i++) {
-    if (/^\s*\[(x| )\]\s+/i.test(lines[i])) {
+    if (/^\s*\[([ xX]|\s*)\]\s*/i.test(lines[i])) {
       if (found === targetIdx) {
         lines[i] = checkbox.checked
-          ? lines[i].replace(/\[ \]/, "[x]")
-          : lines[i].replace(/\[x\]/i, "[ ]");
+          ? lines[i].replace(/\[([ xX]|\s*)\]/i, "[x]")
+          : lines[i].replace(/\[([ xX]|\s*)\]/i, "[ ]");
         break;
       }
       found++;

@@ -1440,7 +1440,28 @@ backspaceTa.selectionEnd = backspaceTa.value.length;
 onTextareaKeydown({ target: backspaceTa, key: "Backspace", keyCode: 8, shiftKey: false, preventDefault: () => {} }, 'noteInput');
 assert(backspaceTa.value === "1. Item 1\n", "onTextareaKeydown on Backspace immediately erases empty '2. ' prefix cleanly");
 
-// 6. Verify Mobile Table CSS, Cursor Stability & Description font sizing
+// 6. Multi-table document with middle text block & empty brackets [] support
+const multiDocText = `[ ] Item 1 — $ 1830.00\n[ ] Test — $ 0.00\n\n[] test\n[] Test\n### Test header\n\n[ ] Test item — $ 0.00\n[ ] Test item 2 — $ 0.00`;
+const multiParsed = _parseNoteIntoClb(multiDocText);
+assert(multiParsed.blocks.length === 3, "Multi-table note parses exactly into 3 blocks (Table, Text, Table)");
+assert(multiParsed.blocks[0].type === "table" && multiParsed.blocks[0].items.length === 2, "Block 0 is Table 1 with 2 items");
+assert(multiParsed.blocks[1].type === "text" && multiParsed.blocks[1].text.includes("[] test"), "Block 1 is Text containing checklist & header");
+assert(multiParsed.blocks[2].type === "table" && multiParsed.blocks[2].items.length === 2, "Block 2 is Table 2 with 2 items");
+
+// View mode formatNoteBody handles [] without spaces
+const bodyWithNoSpaceBrackets = formatNoteBody("[] test\n[] Test\n### Test header", 999);
+assert(bodyWithNoSpaceBrackets.includes("nb-todo-item"), "formatNoteBody formats [] without space as an interactive checklist");
+assert(bodyWithNoSpaceBrackets.includes("nb-h3"), "formatNoteBody formats ### Test header as h3 heading");
+
+// toggleNoteCheck toggles [] items
+localStorage.setItem("bt_notes", JSON.stringify([{ id: 999, text: "[] test\n[] Test" }]));
+const mockChkEl = makeMockElement("mockChk");
+mockChkEl.checked = true;
+toggleNoteCheck(999, mockChkEl, 0);
+const savedToggled = JSON.parse(localStorage.getItem("bt_notes") || "[]").find(n => n.id === 999);
+assert(savedToggled.text.includes("[x] test"), "toggleNoteCheck successfully toggles item originally written with [] brackets");
+
+// 7. Verify Mobile Table CSS, Cursor Stability & Description font sizing
 assert(indexHtml.includes('.clb-input-desc') && indexHtml.includes('font-size: 15px'), "index.html uses legible 15px font size for .clb-input-desc on mobile");
 assert(indexHtml.includes('@media(max-width:640px)'), "index.html contains responsive mobile adjustments for table layout");
 assert(indexHtml.includes('_ensureCursorVisible'), "index.html includes _ensureCursorVisible to keep text cursor focused and in view");
