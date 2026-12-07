@@ -1129,6 +1129,14 @@ assert(spacedBody.includes('value="200.00"'), "formatNoteBody parses amount 200.
 assert(spacedBody.includes('>Cheese<'), "formatNoteBody cleanly separates description 'Cheese'");
 assert(spacedBody.includes('value="45.50"'), "formatNoteBody parses amount 45.50 into price input value");
 
+// Verify mixed note with both Price List table and ordinary checklist renders both correctly
+const multiListNote = "Grocery List\n[ ] Wine — ₱ 200.00\n[x] Cheese — ₱ 45.50\n\nTo Do:\n[ ] Do laundry\n[ ] Wash car";
+const multiBody = formatNoteBody(multiListNote, 996);
+assert(multiBody.includes('class="nb-cl-table"'), "formatNoteBody renders price table for priced items in mixed note");
+assert(multiBody.includes('class="nb-todo-list"'), "formatNoteBody renders ordinary UI tick list for unpriced checklist in mixed note");
+assert(multiBody.includes('value="200.00"'), "Price list contains input amount");
+assert(multiBody.includes('Do laundry'), "Ordinary tick list contains unpriced item");
+
 // 4. Verify toggleNoteCheck with directIdx
 localStorage.setItem("bt_notes", JSON.stringify([
   { id: 999, title: "End of Month Action Items", text: "[ ] Item 1\n[ ] Item 2\n[ ] Item 3", tag: "checklist", date: new Date().toISOString() }

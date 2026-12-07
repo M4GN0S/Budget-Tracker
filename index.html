@@ -14140,27 +14140,33 @@ function _parseNoteIntoClb(text) {
     const line = rawLines[i];
     const checkM = line.match(/^\s*\[([ xX])\]\s*(.*)$/);
     if (checkM) {
-      flushText();
-      const checked = checkM[1].toLowerCase() === 'x';
-      let desc = (checkM[2] || "").trim();
-      let price = "";
-      const priceM = desc.match(/^(.*?)\s*[-–—:]+\s*(?:[^\d\s]+\s*)?(\d[\d,]*(?:\.\d{1,2})?)\s*$/);
-      if (priceM) {
-        desc = priceM[1].trim();
-        const pVal = priceM[2].replace(/,/g, "");
-        if (pVal !== "0" && pVal !== "0.00" && pVal !== "0.0") price = pVal;
+      const priceM = (checkM[2] || "").match(/^(.*?)\s*[-–—:]+\s*(?:[^\d\s]+\s*)?(\d[\d,]*(?:\.\d{1,2})?)\s*$/);
+      const isPriced = !!priceM || /[x×*]\d+/i.test(checkM[2] || "");
+
+      // If this is an explicit price list item OR we are already collecting table items
+      if (isPriced || curTableItems.length > 0) {
+        flushText();
+        const checked = checkM[1].toLowerCase() === 'x';
+        let desc = (checkM[2] || "").trim();
+        let price = "";
+        if (priceM) {
+          desc = priceM[1].trim();
+          const pVal = priceM[2].replace(/,/g, "");
+          if (pVal !== "0" && pVal !== "0.00" && pVal !== "0.0") price = pVal;
+        }
+        let qty = 1;
+        const qtyM = desc.match(/^(.*?)\s*[x×*](\d+)\s*$/i) || desc.match(/^(.*?)\s*\((\d+)\)\s*$/);
+        if (qtyM) {
+          desc = qtyM[1].trim();
+          qty = parseInt(qtyM[2], 10) || 1;
+        }
+        curTableItems.push({ desc, qty, price, checked });
+        continue;
       }
-      let qty = 1;
-      const qtyM = desc.match(/^(.*?)\s*[x×*](\d+)\s*$/i) || desc.match(/^(.*?)\s*\((\d+)\)\s*$/);
-      if (qtyM) {
-        desc = qtyM[1].trim();
-        qty = parseInt(qtyM[2], 10) || 1;
-      }
-      curTableItems.push({ desc, qty, price, checked });
-    } else {
-      flushTable();
-      curTextLines.push(line);
     }
+    // Otherwise it's normal text or an ordinary checklist line in text
+    flushTable();
+    curTextLines.push(line);
   }
   flushText();
   flushTable();
@@ -14217,7 +14223,7 @@ function _serializeClbToNote(taId) {
           if (!d && isNaN(pVal)) return;
           const descStr = d || "Item";
           const qStr = q > 1 ? (" x" + q) : "";
-          const pStr = (!isNaN(pVal) && pVal > 0) ? (" \u2014 " + sym + " " + pVal.toFixed(2)) : "";
+          const pStr = " \u2014 " + sym + " " + (!isNaN(pVal) ? pVal.toFixed(2) : "0.00");
           lines.push(chk + descStr + qStr + pStr);
         });
         if (lines.length > 0) {
@@ -16352,13 +16358,9 @@ function formatNoteBody(text, noteId) {
     if (amtM) {
       const amt = amtM[2].replace(/,/g,"");
       const desc = amtM[1].trim();
-      // Treat "0" or "0.00" as no price set
-      if (amt === "0" || amt === "0.00" || amt === "0.0") {
-        return { desc: desc || raw.trim(), amt: null };
-      }
-      return { desc: desc || raw.trim(), amt: amt };
+      return { desc: desc || raw.trim(), amt: (amt === "0" || amt === "0.00" || amt === "0.0") ? null : amt, isPriced: true };
     }
-    return { desc: raw.trim(), amt: null };
+    return { desc: raw.trim(), amt: null, isPriced: false };
   }
 
   while (i < lines.length) {
@@ -16383,20 +16385,19 @@ function formatNoteBody(text, noteId) {
         if (!m) break;
         const checked  = m[1].toLowerCase() === "x";
         const itemIdx  = checkItemIndex++;
-        const { desc: rawDesc, amt } = splitCheckItem(m[2]);
+        const { desc: rawDesc, amt, isPriced } = splitCheckItem(m[2]);
         // Extract qty from desc: "Item 1 x2" → desc="Item 1", qty=2
         let desc = rawDesc, qty = null;
         const qM = rawDesc.match(/^(.*?)\s*[x×](\d+)\s*$/i);
         if (qM) { desc = qM[1].trim(); qty = parseInt(qM[2]); }
-        clItems.push({ checked, itemIdx, desc, qty, amt });
+        clItems.push({ checked, itemIdx, desc, qty, amt, isPriced });
         i++;
       }
 
-      // Check if this group has any prices or explicit multi-quantities
-      const hasAnyAmt = clItems.some(it => it.amt !== null && it.amt !== "" && it.amt !== "0" && it.amt !== "0.00");
-      const hasAnyExplicitQty = clItems.some(it => it.qty !== null && it.qty > 1);
+      // Check if this group has any explicit price tags or explicit multi-quantities
+      const isPriceListTable = clItems.some(it => it.isPriced || (it.qty !== null && it.qty > 1));
 
-      if (!hasAnyAmt && !hasAnyExplicitQty) {
+      if (!isPriceListTable) {
         // Render as clean interactive UI Tick List (ordinary checklist with rich UI)
         const listId = "_todo_" + noteId + "_" + checkItemIndex;
         let itemsHtml = "";
